@@ -166,3 +166,1307 @@
               </label>
               <input
                 type="text"
+                id="student-group"
+                placeholder="Masalan: 9-A sinf"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2481cc] focus:border-transparent transition"
+              />
+            </div>
+          </div>
+
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
+              Sertifikat darajalari
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200/80 text-amber-900 px-2.5 py-2 rounded-xl">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                <div>
+                  <div class="font-bold">Oltin</div>
+                  <div class="text-[11px] text-amber-700">90–100%</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 bg-slate-100 border border-slate-300/80 text-slate-800 px-2.5 py-2 rounded-xl">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0"></span>
+                <div>
+                  <div class="font-bold">Kumush</div>
+                  <div class="text-[11px] text-slate-600">75–89%</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 bg-orange-50 border border-orange-200/80 text-orange-900 px-2.5 py-2 rounded-xl">
+                <span class="w-2.5 h-2.5 rounded-full bg-orange-500 shrink-0"></span>
+                <div>
+                  <div class="font-bold">Bronza</div>
+                  <div class="text-[11px] text-orange-700">60–74%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            id="btn-start-quiz"
+            type="button"
+            class="w-full py-3.5 px-6 rounded-2xl bg-[#2481cc] hover:bg-[#1b6cb0] active:scale-[0.99] text-white font-bold text-base shadow-md shadow-blue-500/20 transition flex items-center justify-center gap-2"
+          >
+            <span>Testni boshlash</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <p id="tg-status-hint" class="text-center text-xs text-slate-400 mt-4"></p>
+    </section>
+
+    <!-- ============================================================
+         2-EKRAN: TEST JARAYONI (LIVE QUIZ SCREEN)
+    ============================================================ -->
+    <section id="screen-quiz" class="hidden flex-1 flex flex-col">
+      <div class="sticky top-0 z-20 bg-[#f4f6f9]/95 backdrop-blur-md pt-1 pb-3">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-3.5">
+          <div class="flex items-center justify-between gap-3 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Savol</span>
+              <span id="quiz-counter" class="text-sm font-extrabold text-slate-800 bg-slate-100 px-2.5 py-0.5 rounded-lg">1 / 10</span>
+            </div>
+
+            <div id="timer-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-blue-50 text-[#2481cc] font-bold text-sm tabular-nums transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span id="timer-display">03:00</span>
+            </div>
+          </div>
+
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full bg-[#2481cc] rounded-full transition-all duration-300" style="width: 10%"></div>
+          </div>
+        </div>
+
+        <div id="question-strip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mt-2.5 px-0.5 py-0.5"></div>
+      </div>
+
+      <div id="question-card" class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6 flex-1 flex flex-col justify-between animate-fade-in">
+        <div>
+          <div class="inline-block px-2.5 py-1 rounded-lg bg-blue-50 text-[#2481cc] text-xs font-semibold mb-3" id="question-topic">
+            Mavzu
+          </div>
+          <h2 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-5">
+            Savol matni bu yerda ko‘rinadi
+          </h2>
+
+          <div id="options-container" class="space-y-2.5"></div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2.5">
+          <button
+            id="btn-prev"
+            type="button"
+            class="px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition disabled:opacity-40 disabled:pointer-events-none flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            <span>Oldingi</span>
+          </button>
+
+          <button
+            id="btn-next"
+            type="button"
+            class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-[#2481cc] hover:bg-[#1b6cb0] text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-1.5"
+          >
+            <span>Keyingi</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+
+          <button
+            id="btn-finish"
+            type="button"
+            class="hidden flex-1 sm:flex-none px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-1.5"
+          >
+            <span>Testni yakunlash</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="text-center mt-3">
+        <button id="btn-finish-early" type="button" class="text-xs font-medium text-slate-500 hover:text-slate-800 underline underline-offset-2 py-1 px-2">
+          Testni muddatidan oldin yakunlash
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3-EKRAN: NATIJA VA SERTIFIKAT (RESULT SCREEN)
+    ============================================================ -->
+    <section id="screen-result" class="hidden animate-fade-in space-y-5 pb-8">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 text-center">
+        <div id="result-tier-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
+          Daraja
+        </div>
+
+        <h2 id="result-headline" class="text-2xl font-extrabold text-slate-900">Tabriklaymiz!</h2>
+        <p id="result-student-meta" class="text-sm text-slate-500 mt-1"></p>
+
+        <div class="grid grid-cols-3 gap-2.5 mt-5">
+          <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100">
+            <div id="res-percent" class="text-2xl font-extrabold text-[#2481cc]">0%</div>
+            <div class="text-[11px] font-medium text-slate-500 mt-0.5">Natija</div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100">
+            <div id="res-score" class="text-2xl font-extrabold text-emerald-600">0/10</div>
+            <div class="text-[11px] font-medium text-slate-500 mt-0.5">To‘g‘ri javob</div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100">
+            <div id="res-time" class="text-2xl font-extrabold text-slate-800">00:00</div>
+            <div class="text-[11px] font-medium text-slate-500 mt-0.5">Sarflangan vaqt</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sertifikat bloki -->
+      <div id="certificate-section" class="hidden bg-white rounded-3xl shadow-sm border border-slate-200/80 p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+            <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            Sizning shaxsiy sertifikatingiz
+          </h3>
+          <span id="cert-id-label" class="text-[11px] font-mono text-slate-400"></span>
+        </div>
+
+        <!-- Yashirin Canvas va ko'rinadigan rasm (Telegramda bosib turib saqlash uchun) -->
+        <canvas id="certificateCanvas" width="1200" height="850" class="hidden"></canvas>
+        <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-inner bg-slate-100">
+          <img id="certificatePreview" alt="Sertifikat" />
+        </div>
+
+        <p class="text-xs text-slate-500 text-center">
+          Telefonda saqlash uchun tugmani bosing yoki rasm ustiga bosib turib <b>Saqlash</b> ni tanlang.
+        </p>
+
+        <button
+          id="btn-download-cert"
+          type="button"
+          class="w-full py-3.5 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>Sertifikatni yuklab olish / ulashish</span>
+        </button>
+      </div>
+
+      <!-- 60% dan past bo'lsa rag'batlantiruvchi blok -->
+      <div id="no-certificate-section" class="hidden bg-amber-50 border border-amber-200/80 rounded-3xl p-5 text-center space-y-2">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        </div>
+        <h3 class="text-base font-bold text-amber-950">Sertifikat olish uchun kamida 60% natija kerak</h3>
+        <p class="text-sm text-amber-800 leading-relaxed">
+          Tushkunlikka tushmang! Pastdagi «Xatolarni ko‘rish» bo‘limidan to‘g‘ri javoblarni ko‘rib chiqing va testni qayta ishlab, albatta sertifikatga ega bo‘ling.
+        </p>
+      </div>
+
+      <!-- Asosiy harakat tugmalari -->
+      <div class="space-y-2.5">
+        <button
+          id="btn-send-telegram"
+          type="button"
+          class="w-full py-3.5 px-5 rounded-2xl bg-[#2481cc] hover:bg-[#1b6cb0] active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-blue-500/20 transition flex items-center justify-center gap-2"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.1.17.24.18.34.01.08.02.27 0 .42z"/></svg>
+          <span id="btn-send-label">Natijani ustozga qayta yuborish</span>
+        </button>
+
+        <button
+          id="btn-retry"
+          type="button"
+          class="w-full py-3.5 px-5 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-sm transition flex items-center justify-center gap-2"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <span>Qayta ishlash</span>
+        </button>
+      </div>
+
+      <!-- Xatolarni ko'rish akkordeoni -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <button
+          id="btn-toggle-review"
+          type="button"
+          class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition"
+        >
+          <span class="font-bold text-sm text-slate-800 flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#2481cc]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+            Xatolarni ko‘rish (Barcha savollar tahlili)
+          </span>
+          <svg id="review-chevron" class="w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+
+        <div id="review-list" class="hidden border-t border-slate-100 divide-y divide-slate-100"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL 1: TESTNI YAKUNLASHNI TASDIQLASH -->
+  <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl animate-fade-in">
+      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900">Testni yakunlaysizmi?</h3>
+      <p id="modal-confirm-text" class="text-sm text-slate-600 mt-2 leading-relaxed">
+        Siz hali barcha savollarga javob bermagansiz.
+      </p>
+      <div class="mt-6 flex items-center gap-2.5">
+        <button id="modal-cancel-btn" type="button" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+          Qaytish
+        </button>
+        <button id="modal-ok-btn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-[#2481cc] text-white font-bold text-sm hover:bg-[#1b6cb0] transition">
+          Ha, yakunlash
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: WEBHOOK ULANMAGANDA JSON KO'RSATISH -->
+  <div id="modal-payload" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl animate-fade-in">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-extrabold text-slate-900">Natija ma’lumoti (JSON)</h3>
+        <button id="modal-payload-close" type="button" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-xs text-slate-500 mb-3 leading-relaxed">
+        <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-700">CONFIG.webhookUrl</code> qatoriga Google Apps Script havolasi hali kiritilmagan:
+      </p>
+      <pre id="payload-json-preview" class="bg-slate-900 text-emerald-400 text-xs p-4 rounded-2xl overflow-x-auto font-mono leading-relaxed"></pre>
+      <div class="mt-4 flex items-center gap-2.5">
+        <button id="btn-copy-payload" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition">
+          Nusxa olish
+        </button>
+        <button id="modal-payload-done" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-[#2481cc] hover:bg-[#1b6cb0] text-white font-bold text-sm transition">
+          Tushunarli
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT MANTIG'I
+  ============================================================ -->
+  <script>
+    /*************************************************************************
+     * 1. SOZLAMALAR (CONFIG) — Shu yerga o'zingizning Apps Script URL ni qo'ying
+     *************************************************************************/
+    const CONFIG = {
+      quizTitle: "Informatika va AT — Onlayn Test",
+      durationSeconds: 180, // 3 daqiqa (soniyalarda)
+      goldMin: 90,          // Oltin sertifikat uchun minimal foiz
+      silverMin: 75,        // Kumush sertifikat uchun minimal foiz
+      bronzeMin: 60,        // Bronza sertifikat uchun minimal foiz
+      issuerName: "Onlayn Ta'lim Tizimi",
+      // Google Apps Script -> Deploy -> Manage deployments oynasidan olingan
+      // aniq "/exec" bilan tugaydigan havolani shu yerga qo'ying:
+      webhookUrl: "BU_YERGA_APPS_SCRIPT_HAVOLASINI_QOYING"
+    };
+
+    /*************************************************************************
+     * 2. SAVOLLAR BAZASI (QUESTIONS)
+     * correctIndex: options massividagi to'g'ri javob indeksi (0 dan 3 gacha)
+     *************************************************************************/
+    const QUESTIONS = [
+      {
+        id: 1,
+        topic: "Sanoq sistemalari",
+        question: "O‘nlik sanoq sistemasidagi 25 soni ikkilik sanoq sistemasida qanday yoziladi?",
+        options: ["11001", "10111", "11010", "10011"],
+        correctIndex: 0
+      },
+      {
+        id: 2,
+        topic: "Mantiqiy amallar",
+        question: "AND (VA) mantiqiy elementi qachon 1 (rost) qiymat qaytaradi?",
+        options: [
+          "Faqat barcha kirish signallari 1 bo‘lganda",
+          "Kamida bitta kirish signali 1 bo‘lganda",
+          "Barcha kirish signallari 0 bo‘lganda",
+          "Kirish signallari turlicha bo‘lganda"
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 3,
+        topic: "Python dasturlash",
+        question: "Python tilida `print(17 // 5)` kodining natijasi nima bo‘ladi?",
+        options: ["3", "3.4", "2", "4"],
+        correctIndex: 0
+      },
+      {
+        id: 4,
+        topic: "Web dasturlash (HTML)",
+        question: "HTML hujjatida giperhavola (link) yaratish uchun qaysi teg ishlatiladi?",
+        options: ["<a>", "<link>", "<href>", "<url>"],
+        correctIndex: 0
+      },
+      {
+        id: 5,
+        topic: "Kompyuter tarmoqlari",
+        question: "HTTPS protokolining oddiy HTTP protokoliga nisbatan asosiy afzalligi nimada?",
+        options: [
+          "Ma’lumotlar SSL/TLS orqali shifrlab uzatiladi",
+          "Internet tezligini ikki baravar oshiradi",
+          "Faqat mobil qurilmalarda ishlaydi",
+          "IP manzil talab qilmaydi"
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 6,
+        topic: "Algoritmlar",
+        question: "Tartiblangan ro‘yxatdan elementni eng tez topuvchi qidiruv algoritmi qaysi?",
+        options: [
+          "Ikkilik qidiruv (Binary Search)",
+          "Chiziqli qidiruv (Linear Search)",
+          "Pufakchali saralash (Bubble Sort)",
+          "Tasodifiy qidiruv"
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 7,
+        topic: "MS Excel",
+        question: "MS Excel dasturida A1 dan A10 gacha bo‘lgan kataklarning o‘rtacha qiymatini qaysi funksiya hisoblaydi?",
+        options: [
+          "=AVERAGE(A1:A10)",
+          "=SUM(A1:A10)",
+          "=COUNT(A1:A10)",
+          "=MAX(A1:A10)"
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 8,
+        topic: "Kiberxavfsizlik",
+        question: "Foydalanuvchining parol yoki bank karta ma’lumotlarini soxta sayt/xabar orqali o‘g‘irlash hujumi nima deyiladi?",
+        options: [
+          "Fishing (Phishing)",
+          "Defragmentatsiya",
+          "Kompilyatsiya",
+          "Keshlash"
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 9,
+        topic: "Python dasturlash",
+        question: "Python'da o‘zgarmas (immutable) ma’lumot turi qaysi?",
+        options: ["tuple", "list", "dict", "set"],
+        correctIndex: 0
+      },
+      {
+        id: 10,
+        topic: "Axborot o‘lchov birliklari",
+        question: "1 Kilobayt (KB) kompyuter xotirasida necha baytga teng?",
+        options: ["1024 bayt", "1000 bayt", "512 bayt", "2048 bayt"],
+        correctIndex: 0
+      }
+    ];
+
+    /*************************************************************************
+     * 3. ILOVA HOLATI (STATE) VA TELEGRAM INTEGRATSIYASI
+     *************************************************************************/
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+
+    const state = {
+      studentName: "",
+      studentGroup: "",
+      shuffledQuestions: [],
+      answers: {},
+      currentIndex: 0,
+      timeLeft: CONFIG.durationSeconds,
+      timerInterval: null,
+      startedAt: null,
+      finished: false,
+      isSending: false,
+      lastResultPayload: null
+    };
+
+    const screens = {
+      start: document.getElementById("screen-start"),
+      quiz: document.getElementById("screen-quiz"),
+      result: document.getElementById("screen-result")
+    };
+
+    const el = {
+      issuerBadge: document.getElementById("ui-issuer-badge"),
+      quizTitle: document.getElementById("ui-quiz-title"),
+      totalQBadge: document.getElementById("ui-total-q-badge"),
+      durationBadge: document.getElementById("ui-duration-badge"),
+      nameInput: document.getElementById("student-name"),
+      groupInput: document.getElementById("student-group"),
+      nameError: document.getElementById("name-error"),
+      btnStart: document.getElementById("btn-start-quiz"),
+      tgStatusHint: document.getElementById("tg-status-hint"),
+
+      quizCounter: document.getElementById("quiz-counter"),
+      timerBadge: document.getElementById("timer-badge"),
+      timerDisplay: document.getElementById("timer-display"),
+      progressBar: document.getElementById("quiz-progress-bar"),
+      questionStrip: document.getElementById("question-strip"),
+      questionTopic: document.getElementById("question-topic"),
+      questionText: document.getElementById("question-text"),
+      optionsContainer: document.getElementById("options-container"),
+      btnPrev: document.getElementById("btn-prev"),
+      btnNext: document.getElementById("btn-next"),
+      btnFinish: document.getElementById("btn-finish"),
+      btnFinishEarly: document.getElementById("btn-finish-early"),
+
+      resTierBadge: document.getElementById("result-tier-badge"),
+      resHeadline: document.getElementById("result-headline"),
+      resStudentMeta: document.getElementById("result-student-meta"),
+      resPercent: document.getElementById("res-percent"),
+      resScore: document.getElementById("res-score"),
+      resTime: document.getElementById("res-time"),
+      certSection: document.getElementById("certificate-section"),
+      noCertSection: document.getElementById("no-certificate-section"),
+      certIdLabel: document.getElementById("cert-id-label"),
+      certCanvas: document.getElementById("certificateCanvas"),
+      certPreview: document.getElementById("certificatePreview"),
+      btnDownloadCert: document.getElementById("btn-download-cert"),
+      btnSendTelegram: document.getElementById("btn-send-telegram"),
+      btnSendLabel: document.getElementById("btn-send-label"),
+      btnRetry: document.getElementById("btn-retry"),
+      btnToggleReview: document.getElementById("btn-toggle-review"),
+      reviewChevron: document.getElementById("review-chevron"),
+      reviewList: document.getElementById("review-list"),
+
+      modalConfirm: document.getElementById("modal-confirm"),
+      modalConfirmText: document.getElementById("modal-confirm-text"),
+      modalCancelBtn: document.getElementById("modal-cancel-btn"),
+      modalOkBtn: document.getElementById("modal-ok-btn"),
+
+      modalPayload: document.getElementById("modal-payload"),
+      modalPayloadClose: document.getElementById("modal-payload-close"),
+      modalPayloadDone: document.getElementById("modal-payload-done"),
+      payloadJsonPreview: document.getElementById("payload-json-preview"),
+      btnCopyPayload: document.getElementById("btn-copy-payload"),
+      toast: document.getElementById("toast")
+    };
+
+    /*************************************************************************
+     * 4. YORDAMCHI FUNKSIYALAR
+     *************************************************************************/
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function formatTime(totalSeconds) {
+      const safe = Math.max(0, Math.floor(totalSeconds));
+      const m = Math.floor(safe / 60);
+      const s = safe % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      el.toast.textContent = message;
+      el.toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.toast.classList.add("hidden");
+      }, 3200);
+    }
+
+    function showScreen(name) {
+      Object.values(screens).forEach(s => s.classList.add("hidden"));
+      screens[name].classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function generateCertId() {
+      const year = new Date().getFullYear();
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      return `CERT-${year}-${rand}`;
+    }
+
+    function getFormattedDateUz() {
+      const months = [
+        "yanvar", "fevral", "mart", "aprel", "may", "iyun",
+        "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"
+      ];
+      const now = new Date();
+      return `${now.getDate()}-${months[now.getMonth()]}, ${now.getFullYear()}-yil`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /*************************************************************************
+     * 5. BOSHLANG'ICH YUKLASH (INIT)
+     *************************************************************************/
+    function initApp() {
+      el.issuerBadge.textContent = CONFIG.issuerName;
+      el.quizTitle.textContent = CONFIG.quizTitle;
+      el.totalQBadge.textContent = `${QUESTIONS.length} ta`;
+      const mins = Math.round(CONFIG.durationSeconds / 60);
+      el.durationBadge.textContent = `${mins} daqiqa`;
+
+      try {
+        if (tg && tg.initDataUnsafe) {
+          tg.ready();
+          tg.expand();
+          const user = tg.initDataUnsafe.user;
+          if (user) {
+            const fullName = [user.first_name, user.last_name].filter(Boolean).join(" ").trim();
+            if (fullName) {
+              el.nameInput.value = fullName;
+            }
+            el.tgStatusHint.textContent = `Telegram profili ulandi: @${user.username || fullName}`;
+          } else {
+            el.tgStatusHint.textContent = "Brauzer rejimi";
+          }
+        } else {
+          el.tgStatusHint.textContent = "Brauzer rejimi";
+        }
+      } catch (err) {
+        el.tgStatusHint.textContent = "Brauzer rejimi";
+      }
+    }
+
+    /*************************************************************************
+     * 6. TESTNI BOSHLASH VA SAVOLLARNI ARALASHTIRISH
+     *************************************************************************/
+    function startQuiz() {
+      const nameVal = el.nameInput.value.trim();
+      if (nameVal.length < 3) {
+        el.nameError.classList.remove("hidden");
+        el.nameInput.focus();
+        showToast("Iltimos, ism va familiyangizni kiriting.");
+        return;
+      }
+      el.nameError.classList.add("hidden");
+
+      state.studentName = nameVal;
+      state.studentGroup = el.groupInput.value.trim() || "Ko‘rsatilmagan";
+      state.answers = {};
+      state.currentIndex = 0;
+      state.timeLeft = CONFIG.durationSeconds;
+      state.startedAt = Date.now();
+      state.finished = false;
+      state.isSending = false;
+
+      state.shuffledQuestions = shuffleArray(QUESTIONS).map((q) => {
+        const mappedOptions = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.correctIndex
+        }));
+        const shuffledOptions = shuffleArray(mappedOptions);
+        const newCorrectIndex = shuffledOptions.findIndex(o => o.isCorrect);
+        return {
+          id: q.id,
+          topic: q.topic,
+          question: q.question,
+          options: shuffledOptions.map(o => o.text),
+          correctIndex: newCorrectIndex
+        };
+      });
+
+      showScreen("quiz");
+      renderQuestionStrip();
+      renderCurrentQuestion();
+      startTimer();
+    }
+
+    /*************************************************************************
+     * 7. JONLI TAYMER
+     *************************************************************************/
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      updateTimerUI();
+
+      state.timerInterval = setInterval(() => {
+        state.timeLeft -= 1;
+        updateTimerUI();
+
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerInterval);
+          showToast("Vaqt tugadi! Test avtomatik yakunlandi.");
+          finishQuiz();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      el.timerDisplay.textContent = formatTime(state.timeLeft);
+      el.timerBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-xl font-bold text-sm tabular-nums transition-colors";
+
+      if (state.timeLeft <= 20) {
+        el.timerBadge.classList.add("bg-red-100", "text-red-600", "timer-urgent");
+      } else if (state.timeLeft <= 60) {
+        el.timerBadge.classList.add("bg-amber-100", "text-amber-700");
+      } else {
+        el.timerBadge.classList.add("bg-blue-50", "text-[#2481cc]");
+      }
+    }
+
+    /*************************************************************************
+     * 8. SAVOL VA VARIANTLARNI CHIZISH
+     *************************************************************************/
+    function renderQuestionStrip() {
+      el.questionStrip.innerHTML = "";
+      state.shuffledQuestions.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = idx + 1;
+        const isCurrent = idx === state.currentIndex;
+        const isAnswered = state.answers[idx] !== undefined;
+
+        let cls = "w-8 h-8 rounded-xl text-xs font-bold shrink-0 transition flex items-center justify-center border ";
+        if (isCurrent) {
+          cls += "bg-[#2481cc] text-white border-[#2481cc] shadow-sm scale-105";
+        } else if (isAnswered) {
+          cls += "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100";
+        } else {
+          cls += "bg-white text-slate-500 border-slate-200 hover:bg-slate-50";
+        }
+
+        btn.className = cls;
+        btn.addEventListener("click", () => {
+          state.currentIndex = idx;
+          renderCurrentQuestion();
+          renderQuestionStrip();
+        });
+        el.questionStrip.appendChild(btn);
+      });
+    }
+
+    function renderCurrentQuestion() {
+      const q = state.shuffledQuestions[state.currentIndex];
+      const total = state.shuffledQuestions.length;
+      const letters = ["A", "B", "C", "D"];
+
+      el.quizCounter.textContent = `${state.currentIndex + 1} / ${total}`;
+      el.progressBar.style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+      el.questionTopic.textContent = q.topic;
+      el.questionText.textContent = `${state.currentIndex + 1}. ${q.question}`;
+
+      el.optionsContainer.innerHTML = "";
+      const selectedIdx = state.answers[state.currentIndex];
+
+      q.options.forEach((optText, optIdx) => {
+        const isSelected = selectedIdx === optIdx;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className =
+          "w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition-all flex items-center gap-3 active:scale-[0.99] " +
+          (isSelected
+            ? "border-[#2481cc] bg-blue-50/70 text-slate-900 shadow-sm"
+            : "border-slate-200/80 bg-white hover:border-slate-300 hover:bg-slate-50 text-slate-700");
+
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl shrink-0 flex items-center justify-center text-xs font-extrabold transition ${
+            isSelected ? "bg-[#2481cc] text-white" : "bg-slate-100 text-slate-500"
+          }">${letters[optIdx]}</span>
+          <span class="text-sm sm:text-base font-medium leading-snug">${escapeHtml(optText)}</span>
+        `;
+
+        btn.addEventListener("click", () => {
+          state.answers[state.currentIndex] = optIdx;
+          renderCurrentQuestion();
+          renderQuestionStrip();
+        });
+
+        el.optionsContainer.appendChild(btn);
+      });
+
+      el.btnPrev.disabled = state.currentIndex === 0;
+      if (state.currentIndex === total - 1) {
+        el.btnNext.classList.add("hidden");
+        el.btnFinish.classList.remove("hidden");
+      } else {
+        el.btnNext.classList.remove("hidden");
+        el.btnFinish.classList.add("hidden");
+      }
+    }
+
+    /*************************************************************************
+     * 9. TESTNI YAKUNLASH VA NATIJALARNI HISOBLASH
+     *************************************************************************/
+    function requestFinishQuiz() {
+      const total = state.shuffledQuestions.length;
+      const answeredCount = Object.keys(state.answers).length;
+      const unanswered = total - answeredCount;
+
+      if (unanswered > 0) {
+        el.modalConfirmText.textContent = `Sizda hali ${unanswered} ta javobsiz savol bor. Baribir testni yakunlashni xohlaysizmi?`;
+        el.modalConfirm.classList.remove("hidden");
+        el.modalConfirm.classList.add("flex");
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function closeConfirmModal() {
+      el.modalConfirm.classList.add("hidden");
+      el.modalConfirm.classList.remove("flex");
+    }
+
+    function finishQuiz() {
+      if (state.finished) return;
+      state.finished = true;
+      clearInterval(state.timerInterval);
+      closeConfirmModal();
+
+      const total = state.shuffledQuestions.length;
+      let correctCount = 0;
+
+      state.shuffledQuestions.forEach((q, idx) => {
+        if (state.answers[idx] === q.correctIndex) {
+          correctCount++;
+        }
+      });
+
+      const percentage = Math.round((correctCount / total) * 100);
+      const timeSpentSec = Math.min(
+        CONFIG.durationSeconds,
+        Math.max(1, CONFIG.durationSeconds - state.timeLeft)
+      );
+
+      let tier = "none";
+      let tierLabel = "Sertifikatsiz";
+      let certShort = "Berilmadi";
+      let badgeClasses = "bg-slate-100 text-slate-600";
+      let headline = "Yaxshi urinish!";
+
+      if (percentage >= CONFIG.goldMin) {
+        tier = "gold";
+        tierLabel = "Oltin darajali sertifikat";
+        certShort = "Oltin";
+        badgeClasses = "bg-amber-100 text-amber-800 border border-amber-300";
+        headline = "A’lo natija! Tabriklaymiz!";
+      } else if (percentage >= CONFIG.silverMin) {
+        tier = "silver";
+        tierLabel = "Kumush darajali sertifikat";
+        certShort = "Kumush";
+        badgeClasses = "bg-slate-200 text-slate-800 border border-slate-300";
+        headline = "Barakalla! Ajoyib natija!";
+      } else if (percentage >= CONFIG.bronzeMin) {
+        tier = "bronze";
+        tierLabel = "Bronza darajali sertifikat";
+        certShort = "Bronza";
+        badgeClasses = "bg-orange-100 text-orange-800 border border-orange-300";
+        headline = "Tabriklaymiz! Testdan muvaffaqiyatli o‘tdingiz!";
+      }
+
+      const certId = tier !== "none" ? generateCertId() : null;
+      const tgUserId = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user.id : "-";
+
+      // Google Apps Script (Code.gs) bilan to'liq mos keladigan maydonlar
+      state.lastResultPayload = {
+        studentName: state.studentName,
+        studentClass: state.studentGroup,
+        telegramId: tgUserId,
+        quizTitle: CONFIG.quizTitle,
+        score: correctCount,
+        total: total,
+        percent: percentage,
+        timeSpent: formatTime(timeSpentSec),
+        certificate: certShort,
+        certId: certId || "N/A",
+        completedAt: new Date().toISOString()
+      };
+
+      el.resTierBadge.className = `inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-3 ${badgeClasses}`;
+      el.resTierBadge.textContent = tierLabel;
+      el.resHeadline.textContent = headline;
+      el.resStudentMeta.textContent = `${state.studentName} • ${state.studentGroup}`;
+      el.resPercent.textContent = `${percentage}%`;
+      el.resScore.textContent = `${correctCount}/${total}`;
+      el.resTime.textContent = formatTime(timeSpentSec);
+
+      if (tier !== "none") {
+        el.certSection.classList.remove("hidden");
+        el.noCertSection.classList.add("hidden");
+        el.certIdLabel.textContent = certId;
+        drawCertificate({
+          tier,
+          studentName: state.studentName,
+          studentGroup: state.studentGroup,
+          quizTitle: CONFIG.quizTitle,
+          scoreText: `${correctCount}/${total} — ${percentage}%`,
+          dateText: getFormattedDateUz(),
+          certId,
+          issuerName: CONFIG.issuerName
+        });
+      } else {
+        el.certSection.classList.add("hidden");
+        el.noCertSection.classList.remove("hidden");
+      }
+
+      renderAnswerReview();
+      el.reviewList.classList.add("hidden");
+      el.reviewChevron.classList.remove("rotate-180");
+      el.btnSendLabel.textContent = "Natijani ustozga qayta yuborish";
+
+      showScreen("result");
+
+      // Test yakunlanishi bilan Google Sheets va Telegramga avtomatik yuborish
+      sendResultToTeacher(true);
+    }
+
+    /*************************************************************************
+     * 10. HTML5 CANVAS SERTIFIKAT GENERATORI (1200 x 850 px)
+     *************************************************************************/
+    function drawCertificate(data) {
+      const canvas = el.certCanvas;
+      const ctx = canvas.getContext("2d");
+      const W = 1200;
+      const H = 850;
+
+      const palettes = {
+        gold: {
+          bgLight: "#fffdf7",
+          bgTint: "#fef7e0",
+          primary: "#0f2342",
+          accent: "#c8962e",
+          accentLight: "#f0cc6e",
+          ribbonText: "OLTIN DARAJALI SERTIFIKAT",
+          sealOuter: "#d4a029",
+          sealInner: "#f5d77f",
+          sealDark: "#8f6510"
+        },
+        silver: {
+          bgLight: "#f9fbfd",
+          bgTint: "#eef3f8",
+          primary: "#1e324a",
+          accent: "#64748b",
+          accentLight: "#cbd5e1",
+          ribbonText: "KUMUSH DARAJALI SERTIFIKAT",
+          sealOuter: "#7c8ea3",
+          sealInner: "#dce4ee",
+          sealDark: "#475569"
+        },
+        bronze: {
+          bgLight: "#fdfaf7",
+          bgTint: "#f7ece3",
+          primary: "#262220",
+          accent: "#a85d2e",
+          accentLight: "#dfa074",
+          ribbonText: "BRONZA DARAJALI SERTIFIKAT",
+          sealOuter: "#b36534",
+          sealInner: "#e6b08a",
+          sealDark: "#703a19"
+        }
+      };
+
+      const p = palettes[data.tier] || palettes.gold;
+
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, p.bgLight);
+      bgGrad.addColorStop(1, p.bgTint);
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.save();
+      ctx.strokeStyle = p.accent;
+      ctx.globalAlpha = 0.05;
+      ctx.lineWidth = 1.5;
+      for (let x = -100; x < W + 100; x += 60) {
+        for (let y = -100; y < H + 100; y += 60) {
+          ctx.beginPath();
+          ctx.arc(x, y, 22, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+
+      ctx.strokeStyle = p.primary;
+      ctx.lineWidth = 10;
+      ctx.strokeRect(28, 28, W - 56, H - 56);
+
+      ctx.strokeStyle = p.accent;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(46, 46, W - 92, H - 92);
+
+      ctx.strokeStyle = p.accentLight;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(54, 54, W - 108, H - 108);
+
+      drawCornerFlourish(ctx, 54, 54, 1, 1, p.accent, p.primary);
+      drawCornerFlourish(ctx, W - 54, 54, -1, 1, p.accent, p.primary);
+      drawCornerFlourish(ctx, 54, H - 54, 1, -1, p.accent, p.primary);
+      drawCornerFlourish(ctx, W - 54, H - 54, -1, -1, p.accent, p.primary);
+
+      ctx.fillStyle = p.accent;
+      ctx.font = "700 18px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(data.issuerName.toUpperCase(), W / 2, 112);
+
+      const ribbonW = 540;
+      const ribbonH = 52;
+      const ribbonX = (W - ribbonW) / 2;
+      const ribbonY = 135;
+
+      ctx.fillStyle = p.sealDark;
+      ctx.beginPath();
+      ctx.moveTo(ribbonX - 28, ribbonY + 10);
+      ctx.lineTo(ribbonX + 12, ribbonY + 10);
+      ctx.lineTo(ribbonX + 12, ribbonY + ribbonH + 10);
+      ctx.lineTo(ribbonX - 28, ribbonY + ribbonH + 10);
+      ctx.lineTo(ribbonX - 10, ribbonY + ribbonH / 2 + 10);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(ribbonX + ribbonW + 28, ribbonY + 10);
+      ctx.lineTo(ribbonX + ribbonW - 12, ribbonY + 10);
+      ctx.lineTo(ribbonX + ribbonW - 12, ribbonY + ribbonH + 10);
+      ctx.lineTo(ribbonX + ribbonW + 28, ribbonY + ribbonH + 10);
+      ctx.lineTo(ribbonX + ribbonW + 10, ribbonY + ribbonH / 2 + 10);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = p.primary;
+      ctx.fillRect(ribbonX, ribbonY, ribbonW, ribbonH);
+      ctx.strokeStyle = p.accent;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(ribbonX + 4, ribbonY + 4, ribbonW - 8, ribbonH - 8);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 22px Inter, sans-serif";
+      ctx.fillText(data.ribbonText, W / 2, ribbonY + 34);
+
+      ctx.fillStyle = "#526071";
+      ctx.font = "500 22px Inter, sans-serif";
+      ctx.fillText("Ushbu sertifikat quyidagi ishtirokchiga taqdim etiladi:", W / 2, 245);
+
+      ctx.fillStyle = p.primary;
+      let nameFontSize = 62;
+      if (data.studentName.length > 22) nameFontSize = 48;
+      if (data.studentName.length > 30) nameFontSize = 40;
+      ctx.font = `700 ${nameFontSize}px "Playfair Display", Georgia, serif`;
+      ctx.fillText(data.studentName, W / 2, 330);
+
+      const lineGrad = ctx.createLinearGradient(W / 2 - 260, 0, W / 2 + 260, 0);
+      lineGrad.addColorStop(0, "transparent");
+      lineGrad.addColorStop(0.5, p.accent);
+      lineGrad.addColorStop(1, "transparent");
+      ctx.strokeStyle = lineGrad;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 260, 355);
+      ctx.lineTo(W / 2 + 260, 355);
+      ctx.stroke();
+
+      ctx.fillStyle = p.accent;
+      ctx.font = "600 22px Inter, sans-serif";
+      ctx.fillText(data.studentGroup, W / 2, 395);
+
+      ctx.fillStyle = "#334155";
+      ctx.font = "500 21px Inter, sans-serif";
+      ctx.fillText("«" + data.quizTitle + "» onlayn sinovida yuqori bilim ko‘rsatib,", W / 2, 455);
+
+      ctx.fillStyle = p.primary;
+      ctx.font = "800 32px Inter, sans-serif";
+      ctx.fillText(`Natija: ${data.scoreText}`, W / 2, 505);
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "500 20px Inter, sans-serif";
+      ctx.fillText("ko‘rsatkichi bilan muvaffaqiyatli yakunlagani uchun taqdirlandi.", W / 2, 548);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#64748b";
+      ctx.font = "600 15px Inter, sans-serif";
+      ctx.fillText("BERILGAN SANA", 130, 680);
+      ctx.fillStyle = p.primary;
+      ctx.font = "700 22px Inter, sans-serif";
+      ctx.fillText(data.dateText, 130, 712);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#64748b";
+      ctx.font = "600 15px Inter, sans-serif";
+      ctx.fillText("SERTIFIKAT RAQAMI", W - 130, 680);
+      ctx.fillStyle = p.primary;
+      ctx.font = "700 22px monospace";
+      ctx.fillText(data.certId, W - 130, 712);
+
+      drawRosetteSeal(ctx, W / 2, 685, p);
+
+      // Chizilgan sertifikatni <img> ko'rinishida ekranga chiqarish
+      el.certPreview.src = canvas.toDataURL("image/png");
+    }
+
+    function drawCornerFlourish(ctx, x, y, sx, sy, accent, primary) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(sx, sy);
+
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(42, 0);
+      ctx.lineTo(42, 8);
+      ctx.lineTo(8, 8);
+      ctx.lineTo(8, 42);
+      ctx.lineTo(0, 42);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = primary;
+      ctx.beginPath();
+      ctx.arc(18, 18, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawRosetteSeal(ctx, cx, cy, p) {
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      ctx.fillStyle = p.primary;
+      ctx.beginPath();
+      ctx.moveTo(-26, 32);
+      ctx.lineTo(-42, 102);
+      ctx.lineTo(-22, 88);
+      ctx.lineTo(-4, 102);
+      ctx.lineTo(0, 38);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(26, 32);
+      ctx.lineTo(42, 102);
+      ctx.lineTo(22, 88);
+      ctx.lineTo(4, 102);
+      ctx.lineTo(0, 38);
+      ctx.closePath();
+      ctx.fill();
+
+      const spikes = 24;
+      const outerR = 62;
+      const innerR = 52;
+      ctx.beginPath();
+      for (let i = 0; i < spikes * 2; i++) {
+        const r = i % 2 === 0 ? outerR : innerR;
+        const angle = (i * Math.PI) / spikes;
+        const px = Math.cos(angle) * r;
+        const py = Math.sin(angle) * r;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = p.sealOuter;
+      ctx.fill();
+      ctx.strokeStyle = p.sealDark;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(0, 0, 44, 0, Math.PI * 2);
+      ctx.fillStyle = p.sealInner;
+      ctx.fill();
+      ctx.strokeStyle = p.sealDark;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const r = i % 2 === 0 ? 22 : 9;
+        const angle = (i * Math.PI) / 5 - Math.PI / 2;
+        const px = Math.cos(angle) * r;
+        const py = Math.sin(angle) * r;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = p.sealDark;
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    /*************************************************************************
+     * 11. XATOLARNI KO'RISH (ANSWER REVIEW)
+     *************************************************************************/
+    function renderAnswerReview() {
+      el.reviewList.innerHTML = "";
+      state.shuffledQuestions.forEach((q, idx) => {
+        const userAnsIdx = state.answers[idx];
+        const isCorrect = userAnsIdx === q.correctIndex;
+        const userText = userAnsIdx !== undefined ? q.options[userAnsIdx] : "Javob belgilanmagan";
+        const correctText = q.options[q.correctIndex];
+
+        const item = document.createElement("div");
+        item.className = "p-4 space-y-2";
+        item.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm font-bold text-slate-800 leading-snug">${idx + 1}. ${escapeHtml(q.question)}</p>
+            <span class="shrink-0 px-2 py-0.5 rounded-lg text-[11px] font-bold ${
+              isCorrect ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700"
+            }">${isCorrect ? "To‘g‘ri" : "Xato"}</span>
+          </div>
+          <div class="text-xs space-y-1">
+            <div class="${isCorrect ? "text-emerald-700" : "text-red-600"} font-medium">
+              Sizning javobingiz: <span class="font-semibold">${escapeHtml(userText)}</span>
+            </div>
+            ${
+              !isCorrect
+                ? `<div class="text-emerald-700 font-medium">To‘g‘ri javob: <span class="font-semibold">${escapeHtml(correctText)}</span></div>`
+                : ""
+            }
+          </div>
+        `;
+        el.reviewList.appendChild(item);
+      });
+    }
+
+    /*************************************************************************
+     * 12. SERTIFIKATNI SAQLASH VA NATIJANI YUBORISH
+     *************************************************************************/
+    async function downloadCertificate() {
+      const safeName = state.studentName.replace(/[^a-zA-Z0-9\u0400-\u04FF_-]/g, "_");
+      const fileName = `Sertifikat_${safeName}.png`;
+
+      try {
+        // 1. Mobil qurilmalarda "Ulashish / Saqlash" oynasini ochish (Web Share API)
+        if (navigator.canShare && el.certCanvas.toBlob) {
+          const blob = await new Promise(resolve => el.certCanvas.toBlob(resolve, "image/png"));
+          if (blob) {
+            const file = new File([blob], fileName, { type: "image/png" });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                files: [file],
+                title: CONFIG.quizTitle,
+                text: `${state.studentName} — onlayn test sertifikati`
+              });
+              return;
+            }
+          }
+        }
+
+        // 2. Oddiy brauzerda to'g'ridan-to'g'ri yuklab olish
+        const link = document.createElement("a");
+        link.download = fileName;
+        link.href = el.certCanvas.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        if (tg && tg.initData) {
+          showToast("Agar yuklanmasa, sertifikat rasmi ustiga bosib turib Saqlash ni tanlang.");
+        } else {
+          showToast("Sertifikat Downloads papkasiga yuklab olindi!");
+        }
+      } catch (err) {
+        showToast("Sertifikat rasmi ustiga bosib turib galereyaga saqlashingiz mumkin.");
+      }
+    }
+
+    async function sendResultToTeacher(isAuto = false) {
+      const payload = state.lastResultPayload;
+      if (!payload || state.isSending) return;
+
+      const url = (CONFIG.webhookUrl || "").trim();
+      const hasValidUrl = url !== "" && !url.includes("BU_YERGA") && !url.includes("...");
+
+      if (hasValidUrl) {
+        state.isSending = true;
+        try {
+          if (!isAuto) showToast("Natija yuborilmoqda...");
+          await fetch(url, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify(payload)
+          });
+          el.btnSendLabel.textContent = "Natija yuborildi (qayta yuborish)";
+          showToast("Natija ustoz jadvaliga va Telegramga yuborildi!");
+        } catch (err) {
+          showToast("Yuborishda xatolik. Internetni tekshirib qayta urining.");
+        } finally {
+          state.isSending = false;
+        }
+        return;
+      }
+
+      if (isAuto) return;
+
+      el.payloadJsonPreview.textContent = JSON.stringify(payload, null, 2);
+      el.modalPayload.classList.remove("hidden");
+      el.modalPayload.classList.add("flex");
+    }
+
+    function copyPayloadToClipboard() {
+      const text = el.payloadJsonPreview.textContent;
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("JSON ma’lumot nusxalandi!");
+      } catch (err) {
+        showToast("Nusxalab bo‘lmadi.");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    /*************************************************************************
+     * 13. HODISALARNI ULASH (EVENT LISTENERS)
+     *************************************************************************/
+    el.btnStart.addEventListener("click", startQuiz);
+    el.nameInput.addEventListener("input", () => el.nameError.classList.add("hidden"));
+
+    el.btnPrev.addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderCurrentQuestion();
+        renderQuestionStrip();
+      }
+    });
+
+    el.btnNext.addEventListener("click", () => {
+      if (state.currentIndex < state.shuffledQuestions.length - 1) {
+        state.currentIndex++;
+        renderCurrentQuestion();
+        renderQuestionStrip();
+      }
+    });
+
+    el.btnFinish.addEventListener("click", requestFinishQuiz);
+    el.btnFinishEarly.addEventListener("click", requestFinishQuiz);
+    el.modalCancelBtn.addEventListener("click", closeConfirmModal);
+    el.modalOkBtn.addEventListener("click", finishQuiz);
+
+    el.btnDownloadCert.addEventListener("click", downloadCertificate);
+    el.btnSendTelegram.addEventListener("click", () => sendResultToTeacher(false));
+
+    el.btnRetry.addEventListener("click", () => {
+      showScreen("start");
+    });
+
+    el.btnToggleReview.addEventListener("click", () => {
+      const isHidden = el.reviewList.classList.toggle("hidden");
+      el.reviewChevron.classList.toggle("rotate-180", !isHidden);
+    });
+
+    const closePayloadModal = () => {
+      el.modalPayload.classList.add("hidden");
+      el.modalPayload.classList.remove("flex");
+    };
+    el.modalPayloadClose.addEventListener("click", closePayloadModal);
+    el.modalPayloadDone.addEventListener("click", closePayloadModal);
+    el.btnCopyPayload.addEventListener("click", copyPayloadToClipboard);
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
