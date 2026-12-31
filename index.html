@@ -750,6 +750,12 @@
         return;
       }
       el.nameError.classList.add("hidden");
+      // Bot o'quvchiga sertifikat yubora olishi uchun ruxsat so'rash
+   try {
+     if (tg && typeof tg.requestWriteAccess === "function") {
+       tg.requestWriteAccess();
+     }
+   } catch (e) {}
 
       state.studentName = nameVal;
       state.studentGroup = el.groupInput.value.trim() || "Ko‘rsatilmagan";
@@ -1063,6 +1069,17 @@
           sealDark: "#703a19"
         }
       };
+      drawCertificate({
+       tier,
+       studentName: state.studentName,
+       studentGroup: state.studentGroup,
+       quizTitle: CONFIG.quizTitle,
+       scoreText: `${correctCount}/${total} — ${percentage}%`,
+       dateText: getFormattedDateUz(),
+       certId,
+       issuerName: CONFIG.issuerName
+     });
+     state.lastResultPayload.certImage = el.certCanvas.toDataURL("image/jpeg", 0.88);
 
       const p = palettes[data.tier] || palettes.gold;
 
